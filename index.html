@@ -6,7 +6,7 @@
 <title>Neon Relay</title>
 <meta name="theme-color" content="#08051c">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CiAgPHJlY3Qgd2lkdGg9IjI1NiIgaGVpZ2h0PSIyNTYiIHJ4PSI1NiIgZmlsbD0iIzE0MGIzMSIvPgogIDxwYXRoIGZpbGw9IiNmZjQwOGEiIGQ9Ik00OSA0OGg0NnY0Nkg0OXpNMTYxIDQ4aDQ2djQ2aC00NnpNNDkgMTA0aDQ2djQ2SDQ5em0xMTIgMGg0NnY0NmgtNDZ6Ii8+CiAgPHBhdGggZmlsbD0iIzMzZWRmZiIgZD0iTTQ5IDE2MGg0NnY0Nkg0OXptNTYgMGg0NnY0NmgtNDZ6bTU2IDBoNDZ2NDZoLTQ2ek0xMjggMzZoMzVsLTI4IDQ2aDI0bC01MSA2MiAxMC00M0g5N3oiLz4KPC9zdmc+Cg==">
-<meta name="description" content="A falling-block arcade game with nine worlds, four power-ups and a beat-synced soundtrack. Play with keys or touch.">
+<meta name="description" content="A falling-block arcade game with 19 worlds, four power-ups and a beat-synced soundtrack. Play with keys or touch.">
 <style>
   * { box-sizing:border-box }
   html,body { margin:0; height:100%; overflow:hidden; user-select:none; background:var(--background); color:var(--ice); font-family:"JetBrainsMono Nerd Font",monospace }
@@ -179,6 +179,69 @@
     #pad button,#pad .moves button {width:65px;height:min(14vh,58px)}
     #pad .actions button {height:min(14vh,48px)}
   }
+  #hud[data-world]:is([data-world="10"],[data-world="11"],[data-world="12"],[data-world="13"],[data-world="14"],[data-world="15"],[data-world="16"],[data-world="17"],[data-world="18"],[data-world="19"]) section {
+    clip-path:none;border:1px solid var(--accent1);box-shadow:.08em .08em 0 var(--base);background:var(--base)
+  }
+  #hud[data-world="13"] strong,#hud[data-world="18"] strong {color:var(--accent1);text-shadow:0 0 .28em var(--accent1)}
+  footer {gap:1.6em;background:var(--panel);padding:.1em 1em}
+  #highscores {color:var(--gold)}
+  dialog {font:clamp(13px,2vh,18px)/1.35 monospace;width:min(94vw,32em);max-height:94dvh;padding:1.4em 1.5em;color:var(--ice);background:var(--night);border:1px solid var(--aqua);border-top:4px solid var(--aqua);box-shadow:0 0 38px var(--soft);overscroll-behavior:contain;touch-action:pan-y}
+  dialog::backdrop {background:#040418c9;backdrop-filter:blur(4px)}
+  dialog h2 {font:bold italic 1.85em sans-serif;text-transform:uppercase;letter-spacing:-.04em;margin:0;color:var(--aqua)}
+  dialog .header,dialog .setting {display:flex;align-items:center;justify-content:space-between;gap:1em}
+  dialog .header {margin-bottom:1.1em}
+  dialog .back {color:var(--ice);padding:.28em .55em;border:1px solid var(--edge);font-size:1.1em}
+  dialog button {padding:.6em .9em;letter-spacing:.04em;color:var(--aqua);font-weight:bold}
+  dialog button:is(:hover,:focus-visible) {color:var(--gold)}
+  dialog button:disabled {opacity:.55;cursor:default}
+  dialog input {font:inherit;accent-color:var(--aqua);touch-action:auto;max-width:100%}
+  dialog .setting {padding:1em 0;border-top:1px solid var(--edge);font-size:1em}
+  dialog label {font-size:1em;letter-spacing:.04em;color:inherit}
+  #volume {width:100%;margin:0 0 1em;height:1.6em}
+  #percent {color:var(--gold);font-weight:bold}
+  #toggle3d {min-width:5.2em; background:var(--edge)}
+  #toggle3d[aria-pressed=true],dialog button.primary {background:var(--aqua);color:var(--night)}
+  dialog p {font-size:.92em;color:var(--faint);margin:.7em 0}
+  .boardTabs {display:flex;border-bottom:1px solid var(--edge);gap:.25em;margin:.55em 0}
+  .boardTabs [aria-pressed=true] {box-shadow:0 2px 0 var(--gold);color:var(--gold)}
+  dialog table {width:100%;border-collapse:collapse;font:inherit;margin:.8em 0;white-space:nowrap;font-variant-numeric:tabular-nums}
+  dialog td,dialog th {padding:.42em .25em;text-align:right;border-bottom:1px solid var(--edge)}
+  dialog th {color:var(--aqua);font-size:.85em;text-transform:uppercase}
+  dialog td:nth-child(2),dialog th:nth-child(2) {text-align:left;padding-left:.6em}
+  dialog tr:first-child td {color:var(--gold)}
+  dialog td:last-child {font-weight:bold}
+  dialog .player {background:var(--edge)}
+  #nickname {color:var(--ice);background:var(--night);border:1px solid var(--aqua);padding:.55em;width:10em;font-size:max(16px,1em);text-transform:uppercase;user-select:text}
+  #scoreForm {display:flex;justify-content:center;gap:.6em;margin:1em auto 0;pointer-events:auto;font-size:clamp(14px,.43em,21px)}
+  #scoreForm[hidden] {display:none}
+  #scoreForm button {background:var(--gold);color:var(--night);font:bold 1em monospace;padding:.55em .85em}
+  #scoreHint {font-size:max(12px,.36em);margin:.6em auto;line-height:1.3;color:var(--faint)}
+  #over .modal {max-width:98vw;max-height:98dvh;overflow:auto;pointer-events:auto;touch-action:pan-y}
+  #over .menuActions {gap:.7em}
+  #over .menuActions button {padding:.75em}
+  #over .picker {max-width:22em}
+  #quickSetting {position:fixed;top:6%;left:50%;transform:translateX(-50%);background:var(--night);color:var(--aqua);border:1px solid;padding:.5em 1em;font:bold 16px monospace;pointer-events:none}
+  @media(max-width:650px){
+    footer {font-size:12px;gap:.4em 1em;max-width:96vw;flex-wrap:wrap;justify-content:center;bottom:2%}
+    #enableMusic {bottom:16%}
+    #over .modal {padding:1em .6em}
+    #nickname {width:8.2em}
+    dialog {padding:1.1em}
+  }
+  #postPanel {margin-top:1em;padding-top:1em;border-top:1px solid var(--edge);text-align:center}
+  #postPanel a {color:var(--gold);display:inline-block;margin:.4em}
+  #postPanel button {font-size:.9em}
+  #code {display:block;width:100%;background:var(--edge);padding:.4em;color:var(--ice);border:0;text-align:center;user-select:text}
+  #standings td:nth-child(2) {max-width:min(12em,28vw);overflow:hidden;text-overflow:ellipsis}
+  #challenge {margin-top:.85em;color:var(--gold);font:bold max(13px,.43em) monospace;text-transform:uppercase;padding:.45em;background:var(--night)}
+  #stageName {letter-spacing:.025em}
+  #pauseHelp {white-space:nowrap}
+  #paused .menuActions {flex-wrap:wrap}
+  #paused .modal {max-width:96vw}
+  #scoreHint:empty,#over-best:empty {display:none}
+  #scoreForm {flex-wrap:wrap}
+  @media(max-height:500px) { #title .hero {font-size:.91em} #enableMusic {bottom:10%} }
+  @media(max-width:550px) { #postPanel button {padding:.7em} #scores {padding:.95em} #scores td {font-size:.92em} #paused .menuActions {gap:.5em} }
 </style>
 <script>
 /*! Three.js r180
@@ -4286,10 +4349,13 @@ void main() {
     <div class="sub">Stack blocks · Clear rows · Fire pulses</div>
     <div class="picker"><button value="-1" aria-label="Previous level">←</button><span></span><button value="1" aria-label="Next level">→</button></div>
     <button class="cta"><kbd>Space</kbd><span id="start">Start run</span><i></i></button>
+    <button id="challenge" hidden></button>
     <button id="new" hidden><span class="shortcut">N &nbsp;</span>New run</button>
   </div>
   <button id="enableMusic" hidden>Play menu music</button>
   <footer>
+    <button id="highscores" data-scores>High scores</button>
+    <button data-settings>Settings</button>
     <button id="controls"><b class="shortcut">?</b> Controls</button>
     <button data-mute><b class="shortcut">M</b> <span id="soundState">Sound on</span></button>
     <button id="full"><b class="shortcut">F</b> Fullscreen</button>
@@ -4302,6 +4368,7 @@ void main() {
     <button data-menu><span class="shortcut">Q · </span>Menu</button>
   </div>
   <div class="menuActions">
+    <button data-settings>Settings</button>
     <button id="pauseHelp">Controls</button>
     <button data-mute id="pauseMute">Mute</button>
     <button id="pauseTrack">Next track</button>
@@ -4309,8 +4376,13 @@ void main() {
 </div></div>
 <div id="over" class="screen"><div class="modal">
   <h1 id="over-title"></h1><p id="over-detail"></p><p id="over-best"></p>
+  <form id="scoreForm" hidden>
+    <input id="nickname" autocomplete="off" spellcheck="false" placeholder="Player name" aria-label="Player name" maxlength="12" pattern="[A-Za-z0-9_ ]{1,12}" title="Use letters, digits, underscores or spaces" required>
+    <button type="submit">Save score</button>
+  </form>
+  <p id="scoreHint" role="status"></p>
   <div class="picker"><button value="-1" aria-label="Previous level">←</button><span></span><button value="1" aria-label="Next level">→</button></div>
-  <div class="menuActions"><button id="retry"><span class="shortcut">Space · </span>Play again</button><button data-menu>Menu</button></div>
+  <div class="menuActions"><button id="retry"><span class="shortcut">Space · </span>Play again</button><button data-scores>High scores</button><button data-menu>Menu</button></div>
 </div></div>
 <div id="help" class="screen"><div class="modal">
   <h1>Controls</h1>
@@ -4324,7 +4396,7 @@ void main() {
     <tr><td class="key">Esc / P</td><td>Pause or resume</td></tr>
     <tr><td class="key">M / T</td><td>Mute audio / skip song in play</td></tr>
   </table>
-  <p>Complete three rows to charge a pulse.<br>Every 10 full rows changes the scene and speed.<br>Level 9 runs until the grid fills.</p>
+  <p>Complete three rows to charge a pulse.<br>Every 10 full rows changes the scene and speed.<br>Level 19 runs until the grid fills.</p>
   <p>Land on an icon within three drops to collect it.</p>
   <table>
     <tr><td class="key">Freeze</td><td>↑ ↓ choose a row · Space erases it</td></tr>
@@ -4335,6 +4407,33 @@ void main() {
   <div class="menuActions"><button id="closeHelp">Back</button></div>
 </div></div>
 
+<div id="quickSetting" hidden></div>
+<dialog id="options" aria-labelledby="optionsTitle">
+  <div class="header"><h2 id="optionsTitle">Settings</h2><button class="back" aria-label="Close settings">×</button></div>
+  <label for="volume" class="setting">Music volume <output id="percent"></output></label>
+  <input id="volume" type="range" min="0" max="100" step="1">
+  <div class="setting"><label id="cameraLabel">3D effects</label><button id="toggle3d" aria-labelledby="cameraLabel" aria-pressed="true">ON</button></div>
+  <p>Turn off 3D to keep the board flat during clears.</p>
+  <p class="shortcut">In play, use <b>− / +</b> for music and <b>V</b> for 3D.</p>
+  <p id="muteNote" hidden>All sound is muted. Press M to unmute.</p>
+</dialog>
+<dialog id="scores" aria-labelledby="scoresTitle">
+  <div class="header"><h2 id="scoresTitle">High scores</h2><button class="back" aria-label="Close high scores">×</button></div>
+  <div class="boardTabs">
+    <button id="globalTab" aria-pressed="false">Global</button>
+    <button id="localTab" aria-pressed="true">This device</button>
+  </div>
+  <table><thead><tr><th>#</th><th>Player</th><th>Levels</th><th>Rows</th><th>Score</th></tr></thead><tbody id="standings"></tbody></table>
+  <p id="boardStatus" role="status"></p>
+  <div id="postPanel" hidden>
+    <p id="shareStat"></p>
+    <input readonly id="code" aria-label="Score code">
+    <p id="postInfo" role="status"></p>
+    <button id="copyCode" class="primary">Copy score code</button>
+    <button id="copyLink">Challenge link</button>
+    <br><a href="https://github.com/schneipp/neon-relay/issues/1" rel="noopener noreferrer" target="_blank">Open GitHub thread</a>
+  </div>
+</dialog>
 <div id="pad">
   <div class="actions">
     <button data-press="p">Pause</button><button data-press="c">Hold</button>
@@ -4569,8 +4668,68 @@ function songURL(id) {
 }
 const menuMusic = new Audio(songURL(SOUNDTRACK[2])), music = new Audio();
 menuMusic.loop = true;
-menuMusic.volume = .43;
-music.volume = .55;
+let musicPercent=Math.max(0,Math.min(100,Number(saved.get('musicPercent',55))));
+let threeD=saved.get('threeD',true)!==false;
+function applyVolume(value) {
+  musicPercent=Math.max(0,Math.min(100,value));
+  music.volume=musicPercent/100;
+  menuMusic.volume=music.volume*(43/55);
+  $('volume').value=musicPercent;
+  $('percent').textContent=musicPercent+'%';
+  saved.set('musicPercent',musicPercent);
+}
+function reflectCamera() {
+  $('toggle3d').setAttribute('aria-pressed',String(threeD));
+  $('toggle3d').textContent=threeD?'ON':'OFF';
+}
+function toggleCamera() {
+  threeD=!threeD;
+  saved.set('threeD',threeD);
+  reflectCamera();
+  if (!threeD) {
+    flight=null;
+    Object.assign(view,{step:viewStep,tilt:0,swing:0});
+    setView();
+  }
+}
+applyVolume(musicPercent);
+reflectCamera();
+$('volume').oninput=e=>applyVolume(e.target.valueAsNumber);
+$('toggle3d').onclick=toggleCamera;
+function openPanel(panel) {
+  _held.clear();_pressed.clear();_stepPressed.clear();
+  panel.showModal();
+}
+for (const button of document.querySelectorAll('[data-settings]')) button.onclick=()=>{
+  $('muteNote').hidden=!_muted;
+  openPanel($('options'));
+  if (state==='title' && !activeSong) syncMusic();
+};
+for (const panel of document.querySelectorAll('dialog')) {
+  panel.querySelector('.back').onclick=()=>panel.close();
+  panel.onclose=()=>document.activeElement?.blur();
+}
+let toast;
+function quickSetting(text) {
+  $('quickSetting').hidden=false;
+  $('quickSetting').textContent=text;
+  clearTimeout(toast);toast=setTimeout(()=>$('quickSetting').hidden=true,1100);
+}
+addEventListener('keydown',event=>{
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
+  if (event.target.closest?.('dialog,input')) {
+    if (event.key==='Escape' && event.target===$('nickname')) event.target.blur();
+    event.stopImmediatePropagation();return;
+  }
+  if (state==='help') return;
+  if (event.key.toLowerCase()==='v' && !event.repeat) {
+    toggleCamera();quickSetting(threeD?'3D on':'3D off');
+  } else if (['+','=','-','_'].includes(event.key)) {
+    applyVolume(musicPercent+('+='.includes(event.key)?5:-5));
+    quickSetting('Music '+musicPercent+'%');
+  }
+},true);
+
 let tracks = SOUNDTRACK, track = 0, activeSong = null;
 function syncMusic() {
   const menu = state==='title' || state==='over' || (state==='help' && _helpFrom!=='paused');
@@ -4628,7 +4787,10 @@ const empty = () => Array(W).fill(-1);
 const stages = [
   ['Office 95',104], ['Workbench',88], ['Neon Relay',72],
   ['Prism City',58], ['Sakura Pass',45], ['Deep Blue',34],
-  ['Red Mesa',24], ['Orbital',16], ['Solar Forge',10]
+  ['Red Mesa',24], ['Orbital',16], ['Solar Forge',10],
+  ['Amstrad CPC',9], ['Atari ST',9], ['C64 SID',8], ['UNIX TTY',8],
+  ['ZX Spectrum',7], ['MS-DOS',7], ['Macintosh',6], ['BBC Micro',6],
+  ['Apple II',5], ['Mainframe',4]
 ];
 const rowsPerLevel=10;
 let startLevel=1, selection=1;
@@ -4640,7 +4802,7 @@ function chooseLevel(n) {
   fresh=selection!==0;
   const id=selection || levelFor(pending.startLevel ?? 1,pending.lines);
   for(const label of document.querySelectorAll('.picker span')) {
-    label.textContent='Level 0'+id+' · '+stages[id-1][0];
+    label.textContent='Level '+String(id).padStart(2,'0')+' · '+stages[id-1][0];
   }
   $('start').textContent=selection ? 'Start run' : 'Continue';
   $('new').hidden=!pending || fresh;
@@ -4796,7 +4958,8 @@ function erase(rows,powered=false) {
   // Start from the current pose even if another clear interrupts a sweep.
   viewStep += rows.length;
   const distance=Math.min(4,viewStep-view.step);
-  flight = {from:{...view},elapsed:0,duration:.4+.15*distance,peak:.47+.13*distance};
+  if (threeD) flight = {from:{...view},elapsed:0,duration:.4+.15*distance,peak:.47+.13*distance};
+  else view.step=viewStep;
   const n = powered ? 1 : Math.min(rows.length,4);
   const tint = powered ? violet : [null,aqua,pink,gold,ice][n];
   const shards = [];
@@ -4885,7 +5048,7 @@ function drawOverloadTiles() {
       // Rotate about each tile's center, with a ballistic arc and a short
       // perspective-like swell as the tiles spring towards the camera.
       const scale=(1+.25*Math.sin(Math.PI*t/life))*(1-(t/life)**3);
-      position.makeRotationFromEuler(spin.set(rx*t,ry*t,rz*t)).scale(tileScale.setScalar(scale));
+      position.makeRotationFromEuler(spin.set(threeD?rx*t:0,threeD?ry*t:0,rz*t)).scale(tileScale.setScalar(scale));
       const m=position.elements;
       position.setPosition(x+.5-W/2+vx*t+m[8]*depth/2,H/2-y-.5+vy*t-10*t*t+m[9]*depth/2,
         vz*t+(m[10]-1)*depth/2);
@@ -5210,7 +5373,7 @@ function lock(hard) {
       combo>1 && 'Chain '+combo, !charged && charge===CAP && 'Pulse ready'].filter(Boolean).join(' · ');
     if (level()>prev) {
       nextSong();
-      announce('0'+level()+' · '+stages[level()-1][0],rank+'  +'+points);
+      announce(String(level()).padStart(2,'0')+' · '+stages[level()-1][0],rank+'  +'+points);
       noticeTime=1.4;
       sound(880,.6,'sine',1760,.1);
       sound(1320,.48,'triangle',2640,.065);
@@ -5261,7 +5424,7 @@ function update(dt) {
   }
   const soft = isHeld('down') || wasPressed('down');
   fall += dt;
-  const dropTicks = soft ? 5 : stages[level()-1][1];
+  const dropTicks = Math.min(soft ? 5 : Infinity,stages[level()-1][1]);
   if (wasPressed('down') || Math.round(fall/STEP) >= dropTicks) {
     fall = 0;
     if (fits(piece.x,piece.y+1)) { piece.y++; dirty = true; if (soft) score+=multiplier(); }
@@ -5308,7 +5471,12 @@ const skins=[
   [teal,ice,navy], [mix(night,blueNeon,.11),amber,ice], [night,aqua,pink],
   [mix(night,blueNeon,.035),aqua,rose], [mix(night,pink,.038),rose,gold],
   [mix(night,teal,.15),mint,aqua], [mix(night,amber,.042),gold,amber],
-  [mix(night,violet,.046),lilac,aqua], [mix(night,P.red,.047),gold,amber]
+  [mix(night,violet,.046),lilac,aqua], [mix(night,P.red,.047),gold,amber],
+  ['#061448','#fff45a','#ff516a'],['#082e2a','#cdffe4','#7df3ac'],
+  ['#201467','#c2baff','#79fff6'],['#1b1004','#ffba59','#ff9224'],
+  ['#060827','#41ffff','#fa52f1'],['#010758','#7fffff','#ffed41'],
+  ['#15161c','#fffce9','#bbc9ce'],['#071238','#ffde41','#66ffcf'],
+  ['#031809','#76ff8c','#cdff98'],['#162534','#ffda8a','#ff8050']
 ];
 let world=3, animateWorld=null;
 function styleTile(canvas,index) {
@@ -5329,7 +5497,14 @@ function styleTile(canvas,index) {
   g.fillStyle=top;g.fill(new Path2D('M0 0H96L84 12H12Z'));
   g.fillStyle=bottom;g.fill(new Path2D('M0 96H96L84 84H12Z'));
   box(12,12,72,72,face);
-  if(world===1) {
+  if(world>=10) {
+    // Each machine stamps its own mark into the keycap.
+    const glyphs=['▸','A','≡','$','/','>','◆','#','+','○'];
+    box(0,0,96,5,top);box(0,91,96,5,bottom);
+    g.font='bold 50px monospace';g.textAlign='center';
+    g.fillStyle=bottom;g.fillText(glyphs[world-10],48,65);
+    g.textAlign='start';
+  } else if(world===1) {
     box(0,0,96,96,ink); box(0,0,90,90,top); box(6,6,84,84,bottom); box(6,6,78,78,face);
     box(16,16,24,5,top);
   } else if(world===2) {
@@ -5676,7 +5851,7 @@ let lastStats, lastState, lastMuted;
 function draw(dt) {
   // Front-load the kick, then let the frame's linear decay finish it.
   shake = state==='playing' || state==='over' ? shake*Math.exp(-5*dt) : 0;
-  if (state==='playing') advanceView(dt);
+  if (state==='playing' && threeD) advanceView(dt);
   if (state==='playing' && world!==level()) {
     world=level();
     repaintBoard();
@@ -6212,6 +6387,230 @@ function paintWorld(g,w) {
       for(const d of [-1,1])for(let k=0;k<4;k++)for(let j=0;j<3;j++)r(d*(16+k*7)-3,-10+j*7,6,6,blueNeon);
     });
   }
+  // Each machine has a distinct display, animated hardware and tile treatment.
+  if (world>=10) {
+    const [,accent,trim]=skins[world-1];
+    const beige='#dbd2b5', coal='#1a1922', red='#f34248', lemon='#ffdf47';
+    const spectrum=[red,'#ff9630',lemon,'#46e576',aqua,blueNeon,lilac];
+    function frame(x,y,b,h,c) {
+      r(x+3,y+4,b,h,ink+'a0');r(x,y,b,h,coal);r(x+1,y+1,b-2,h-2,c);
+      r(x+1,y+1,b-2,1,ice+'af');r(x+1,y+1,1,h-2,ice+'af');r(x+1,y+h-3,b-2,2,ink+'50');
+    }
+    function scan(y=0,h=360) {for(let j=y;j<y+h;j+=3)r(0,j,w,1,ink+'29')}
+    function disk(x,y,c) {
+      r(x,y,23,23,ink);r(x+1,y+1,21,21,c);r(x+5,y,13,9,shade);r(x+12,y+1,3,7,ink);
+      r(x+4,y+12,15,10,ice);r(x+5,y+14,12,1,shade);r(x+5,y+17,10,1,shade);
+    }
+    function spool(x,y,size,turn,c) {
+      oval(x,y,size,size,ink);oval(x,y,size-2,size-2,c);
+      for(let k=0;k<5;k++) {
+        const a=turn+k*tau/5;
+        oval(x+Math.cos(a)*size*.58,y+Math.sin(a)*size*.58,size*.23,size*.23,ink);
+      }
+      oval(x,y,size*.2,size*.2,shade);oval(x,y,size*.1,size*.1,ice);
+    }
+    if(world===10) { // CPC cassette deck and blue BASIC display
+      const blue='#1026a1', yellow='#fff45a';
+      r(0,0,w,360,coal);frame(4,6,w-8,254,'#44464c');
+      r(12,14,w-24,236,ink);r(16,18,w-32,228,blue);
+      for(let i=0;i<5;i++)r(20+i*15,24,14,3,spectrum[i]);
+      ['AMSTRAD CPC','64K MICROCOMPUTER','','BASIC 1.0','Ready','RUN"RELAY"','','Press PLAY','then any key'].forEach((s,i)=>label(s,22,41+14*i,yellow,9));
+      for(let i=0;i<13;i++)r(w-49-i*4,57+i*6,30+i*3,5,spectrum[i%7]);
+      label('CASSETTE IN',w-89,160,yellow);scan(18,227);
+      for(let j=0;j<5;j++)for(let i=0;i<Math.ceil(w/17);i++)frame(i*17,270+j*17,16,16,j===4?'#727379':coal);
+      for(let i=0;i<5;i++)frame(10+18*i,324,17,20,[red,lemon,mint,blueNeon,red][i]);
+      frame(w-111,267,105,84,coal);frame(w-105,274,92,55,beige);r(w-99,279,80,10,red);
+      label('A  •  RELAY',w-96,287,ice);r(w-93,294,68,23,ink);
+      return motion((t,b)=>{
+        for(let k=0;k<12;k++)r(17,183+k*5,w-34,4,spectrum[(k+Math.floor(t*13))%7]);
+        for(const x of [w-77,w-41])spool(x,305,10,t*2,beige);
+        r(w-100,336,5,4,b>.3?red:shade);
+        if(t%1<.55)r(22,164,6,10,yellow);
+      });
+    }
+    if(world===11) { // Atari ST style GEM desktop
+      const green='#168b65';
+      r(0,0,w,360,green);
+      for(let i=0;i<w;i+=4)for(let j=0;j<360;j+=4)r(i+(j%8?2:0),j,1,1,ink+'4d');
+      r(0,0,w,14,ice);r(0,14,w,1,ink);label(' Desk   File   View   Options',5,10,ink,9);label('ATARI ST',w-62,10,ink,9);
+      ['FLOPPY A','FLOPPY B','HARD DISK'].forEach((name,i)=>{
+        disk(25,32+i*53,ice);r(12,58+i*53,50,11,ice);label(name,15,66+i*53,ink);
+      });
+      function win(x,y,b,h,title){
+        frame(x,y,b,h,ice);for(let i=0;i<5;i++)r(x+2,y+3+i*2,b-4,1,ink);
+        r(x+12,y+1,title.length*5+7,12,ice);label(title,x+15,y+10,ink);r(x,y+14,b,1,ink);
+        r(x+b-10,y+15,1,h-16,ink);r(x+b-8,y+26,5,14,shade);
+      }
+      win(w-115,49,111,136,'A:/MUSIC');
+      ['DEMO.PRG','RELAY.SND','PLAYER.ACC','SCORE.DAT'].forEach((s,j)=>label(s,w-108,84+j*17,ink,9));
+      win(6,221,118,115,'MIDI OUT');r(11,242,95,83,ink);
+      for(let i=0;i<13;i++)r(12+i*7,301,6,22,ice);
+      for(let i=0;i<12;i++)if(i%7!==2&&i%7!==6)r(16+i*7,301,4,13,ink);
+      return motion((t,b)=>{
+        for(let k=0;k<10;k++)r(14+9*k,298,6,-(11+(1+Math.sin(k+t*5))*13+b*13),mint);
+        const x=w-75+18*Math.sin(t),y=196+24*Math.cos(t*.8);
+        poly(ink,x,y,x+4,y+23,x+9,y+16,x+19,y+15);poly(ice,x+2,y+4,x+5,y+19,x+8,y+14,x+15,y+13);
+      });
+    }
+    if(world===12) { // C64 BASIC and SID
+      const periwinkle='#938cff', blue='#352798';
+      r(0,0,w,360,periwinkle);r(12,22,w-24,312,blue);
+      ['**** C64 BASIC ****','64K RAM SYSTEM','38911 BYTES FREE','','READY.','LOAD"RELAY",8,1','','SEARCHING FOR','RELAY','LOADING','READY.','RUN'].forEach((s,i)=>label(s,17,39+13*i,periwinkle,8));
+      label('SID   6581',w-91,68,periwinkle,11);
+      for(let i=0;i<3;i++){r(w-94,82+64*i,79,48,ink);label('VOICE 0'+(i+1),w-89,93+64*i,periwinkle,7)}
+      for(let i=0;i<5;i++)r(12,302+4*i,w-24,4,spectrum[i]);scan();
+      return motion((t,b)=>{
+        if(t%1<.5)r(18,191,6,9,periwinkle);
+        for(let i=0;i<3;i++)for(let k=0;k<70;k++){
+          const u=k*.28+t*(i+2);
+          const z=i===0?Math.sin(u):i===1?Math.sign(Math.sin(u)):2*(u/tau%1)-1;
+          r(w-90+k,110+i*64+z*(7+b*6),1,2,[aqua,lemon,pink][i]);
+        }
+        for(let j=0;j<13;j++)r(18+j*6,286,4,-5-(b*32+22)*(1+Math.cos(j*.58+t*4))*.5,periwinkle);
+      });
+    }
+    if(world===13) { // Amber UNIX terminal
+      sky('#211505','#080701','#160c00');
+      const c='#ffa939', dim='#99582a';
+      for (const x of [6,w-99]) {
+        r(x,9,93,342,ink);r(x,10,93,13,c);
+        label(x===6?'tty01  /usr/bin':'tty02  /var/log',x+4,19,ink,8);
+        for(let i=0;i<21;i++)label('drwxr-xr-x '+['bin','usr','dev','tmp','etc','lib'][rand(6)],x+4,34+i*10,dim,8);
+      }
+      label('UNIX  V7',11,273,c,14);label('$ ps -ef',11,292,c,9);
+      label('$ tail -f relay',w-95,266,c);
+      return motion((t,b)=>{
+        for(let i=0;i<6;i++){
+          label((100+Math.floor(t)+i)+'  tty'+i+'   sh',12,305+i*8,c);
+          label('tty'+i+'  irq  '+((Math.floor(17*t)+i*17)%256),w-94,282+i*11,c);
+        }
+        const y=25+t*17%210;
+        r(6,y,93,10,c+'3a');r(w-99,y,93,10,c+'3a');
+        if(t%.8<.4)r(58,285,6,9,c);glow(w-40,289,78,c,.09+.17*b);scan();
+      });
+    }
+    if(world===14) { // ZX colour-clash loading screen
+      r(0,0,w,360,ink);r(14,32,w-28,296,'#0d144b');
+      for(const [x,y] of dots)r(x,y,1,1,ice);
+      for(let i=0;i<5;i++)poly(spectrum[i],13,232+i*12,13,244+i*12,156,101+i*12,156,89+i*12);
+      label('ZX',23,74,ice,27);label('SPECTRUM',23,91,lemon,12);
+      label('48K',w-71,295,ice,22);label('Bytes: RELAY',w-93,312,ice,9);
+      oval(w-50,92,34,34,pink);for(let i=0;i<6;i++)r(w-86,91+i*6,71,1+i*.52,ink);
+      for(let j=0;j<4;j++)for(let i=0;i<6;i++)r(19+i*13,264+j*13,11,11,['#cd0cf3',aqua,lemon,ice][(i+j)%4]);
+      return motion((t,b)=>{
+        for(let y=0;y<360;y+=4){
+          const c=[aqua,red,lemon,blueNeon][(Math.floor(t*9)+Math.floor(y/12)+Math.floor(y/32))%4];
+          const edge=y<32||y>=328;
+          r(0,y,edge?w:14,4,c);r(w-14,y,14,4,c);
+        }
+        glow(w-50,92,55,pink,.12+.3*b);
+      });
+    }
+    if(world===15) { // DOS twin-pane file manager
+      const blue='#001597', cyan='#2cffff';
+      r(0,0,w,360,blue);r(0,0,w,14,cyan);label('Left   Files   Commands   Options   Right',6,10,ink);
+      for(const x of [4,w-100]) {
+        g.strokeStyle=cyan;g.strokeRect(x,23,95,275);g.strokeRect(x+2,25,91,271);
+        label(x===4?'C:/ARCADE':'D:/BACKUP',x+11,36,lemon,10);
+        const names=['RELAY.EXE','README.TXT','SETUP.BAT','CONFIG.SYS','AUTOEXEC.BAT','SOUND.BLZ','MOUSE.COM','DEMO.DAT','DRIVERS','MUSIC','SAVES','TOOLS','LEVELS','SCORES.LOG'];
+        names.forEach((name,j)=>label(name,x+6,59+j*15,j>=8&&j<=12?ice:cyan,9));
+        label('FAT16',x+6,284,lemon,9);
+      }
+      r(0,308,w,33,ink);label('C:>RELAY.EXE',5,329,ice,10);
+      for(let i=0;i<10;i++){r(i*w/10+9,345,w/10-11,12,cyan);label(String(i+1),i*w/10,354,ice);label(['Help','Menu','View','Edit','Copy','Move','MkDir','Del','PullDn','Quit'][i],i*w/10+10,354,ink)}
+      return motion((t,b)=>{
+        if(t%1<.6)r(83,320,6,10,ice);
+        const y=49+15*(Math.floor(t*.65)%14);
+        g.globalCompositeOperation='difference';r(9,y,85,13,ice);
+        g.globalCompositeOperation='source-over';r(w-90,278,78*b,6,lemon);
+      });
+    }
+    if(world===16) { // 1-bit Macintosh
+      const white='#eeeede', black='#16171a';
+      r(0,0,w,360,white);
+      for(let j=16;j<360;j+=2)for(let i=j%4;i<w;i+=4)r(i,j,2,2,black);
+      r(0,0,w,15,white);r(0,15,w,1,black);label('File   Edit   View   Special',10,11,black,10);
+      label('9:41 AM',w-63,11,black,10);
+      for (const [x,y,title] of [[6,102,'Paint'],[w-112,162,'System']]) {
+        r(x+3,y+3,108,129,black);r(x,y,108,129,black);r(x+1,y+1,106,127,white);
+        for(let j=0;j<5;j++)r(x+3,y+3+j*2,102,1,black);
+        r(x+26,y+1,48,12,white);label(title,x+31,y+10,black,9);
+        r(x,y+14,108,1,black);
+      }
+      for(let i=0;i<4;i++) {
+        const x=w-103+i%2*50,y=188+Math.floor(i/2)*49;
+        disk(x+7,y,white);label(['Fonts','Desk','Notes','Disk'][i],x+7,y+33,black);
+      }
+      r(19,248,49,56,black);r(21,250,45,52,white);r(25,254,37,27,black);r(27,256,33,23,white);
+      r(33,261,2,4,black);r(51,261,2,4,black);r(35,272,16,2,black);r(33,270,2,2,black);r(51,270,2,2,black);r(42,292,20,2,black);
+      return motion((t,b)=>{
+        for(let j=0;j<18;j++) {
+          const a=t*.6+j*.17;
+          g.strokeStyle=black;g.beginPath();g.ellipse(55,172,38,13+5*b,a,0,tau);g.stroke();
+        }
+        r(w-62,38,34,32,white);disk(w-56,42,white);r(w-80,71,71,13,white);label('System Disk',w-75,81,black);
+      });
+    }
+    if(world===17) { // BBC Micro teletext
+      r(0,0,w,360,ink);label('P170  CEEFAX',6,15,lemon,10);label('BBC MICRO',w-94,15,ice,11);
+      r(4,24,w-8,35,'#0026af');label('NEWS',10,50,lemon,24);label('17:00',w-87,50,ice,22);
+      label('TECHNOLOGY',8,82,mint,12);label('WEATHER',w-90,82,aqua,12);
+      for(let j=0;j<22;j++) for(let i=0;i<13;i++){
+        if((i-6+2*Math.sin(j*.5))**2+(j-10)**2*.17<11+rand(10))r(w-96+i*7,95+j*7,6,6,mint);
+      }
+      for(let i=0;i<3;i++) {
+        r(7,101+64*i,87,14,[pink,lemon,aqua][i]);label(['100  INDEX','302  SPORT','601  MUSIC'][i],11,112+i*64,ink,10);
+        for(let j=0;j<4;j++)r(8,123+64*i+7*j,54+rand(32),3,paper);
+      }
+      for(let i=0;i<4;i++)r(i*w/4,331,w/4-3,14,[red,mint,lemon,blueNeon][i]);
+      return motion((t,b)=>{
+        for(let j=0;j<5;j++) {
+          const x=w-97+(t*8+j*29)%72,y=107+j*31;
+          for(let i=0;i<4;i++)r(x+i*6,y+(i%3?0:6),5,6,ice);
+        }
+        if(t%1<.6)label('LIVE',w-47,311,red,12);
+        r(8,300,80*b,8,mint);scan();
+      });
+    }
+    if(world===18) { // Green phosphor graphics
+      const phosphor='#7fff7a';
+      sky(ink,'#032812',ink);
+      label('APPLE II',10,22,phosphor,13);label('HI-RES',w-70,22,phosphor,12);
+      for(const [x,y] of dots)if(y<194)r(x,y,1,1,phosphor);
+      for(let i=0;i<18;i++)line(w/2,172,(i-8.5)*w/6+w/2,360,phosphor+'9c');
+      for(let i=0;i<w;i+=18){
+        let h=58+rand(72);r(i,196-h,17,h,base);g.strokeStyle=phosphor;g.strokeRect(i,196-h,17,h);
+        for(let j=0;j<h-10;j+=7)for(let k=0;k<3;k++)if(rand(2))r(i+2+k*5,201-h+j,3,2,phosphor);
+      }
+      return motion((t,b)=>{
+        for(let i=0;i<15;i++)r(0,196+164*((i+t*3)%15/15)**2,w,1,phosphor);
+        for(const x of [46,w-48]) {
+          g.save();g.translate(x,79);g.rotate(t*.4);
+          for(let i=0;i<6;i++){g.rotate(.5);g.beginPath();g.ellipse(0,0,28+4*b,12,0,0,tau);g.strokeStyle=phosphor;g.stroke()}
+          g.restore();glow(x,79,66,phosphor,.24+.25*b);
+        }
+        scan();
+      });
+    }
+    // Mainframe tape library
+    sky('#414753','#151a25','#637581');
+    for(let x=0;x<w;x+=54)r(x,0,1,360,coal);
+    for(const x of [5,w-106]) {
+      frame(x,14,101,332,beige);r(x+4,22,93,22,coal);label('RELAY / 360',x+10,37,ice,11);
+      r(x+6,52,89,164,'#2b414b');r(x+9,55,83,158,ink);
+      for(let j=0;j<8;j++)r(x+9,286+6*j,82,3,coal);
+      r(x+6,222,89,57,coal);label('CHANNEL',x+12,236,beige);
+    }
+    return motion((t,b)=>{
+      for(const x of [55,w-56]) {
+        line(x-28,95,x-28,176,amber,3);line(x+28,95,x+28,176,amber,3);
+        spool(x,96,33,t*2,ice);spool(x,174,33,t*2.8,ice);
+        for(let i=0;i<24;i++)r(x-37+i%8*10,244+9*Math.floor(i/8),6,5,
+          Math.sin(i*1.73+t*7)>0?[red,aqua,lemon][i%3]:shade);
+        glow(x,254,65,amber,.12+.28*b);
+      }
+    });
+  }
   // Solar Forge
   const lava=mix(amber,P.red,.68), iron=mix(ink,lava,.09), rust=mix(amber,ink,.42);
   sky(ink,iron,lava,gold,ink);
@@ -6444,10 +6843,154 @@ function endRound(won, { title, detail } = {}) {
   // A first round that scored nothing sets no best worth cheering.
   const isBest = BEST_IS === 'lower' ? won && (best === null || score < best) : score > (best ?? 0);
   if (isBest) { best = score; saved.set('best', best); $('best').textContent = formatScore(best); }
+  finishScore();
   $('over-title').textContent = title ?? (won ? 'YOU WIN' : 'GAME OVER');
   $('over-detail').textContent = detail ?? `Score ${formatScore(score)}`;
   $('over-best').textContent = isBest ? 'New best!' : '';
   show(won ? 'won' : 'over');
+}
+
+const localScores=saved.get('standings',[]);
+let result=null;
+function finishScore(){
+  result=score>0 && !FIXED_SEED ? {score,rows:lines,start:startLevel,end:level()} : null;
+  $('scoreForm').hidden=!result;
+  $('scoreHint').textContent=result ? 'Save on this device. Sharing is optional.' : '';
+  if (result && challenge && challenge.start===startLevel) {
+    const difference=score-challenge.score;
+    $('scoreHint').textContent=difference===0 ? 'Challenge tied!' :
+      formatScore(Math.abs(difference))+(difference>0?' points ahead!':' points short');
+  }
+  $('nickname').value=saved.get('nickname','');
+}
+const ranked=(a,b)=>b.score-a.score || b.rows-a.rows || a.start-b.start;
+function renderScores(list) {
+  const body=$('standings');
+  body.replaceChildren();
+  list.slice(0,10).forEach((run,i)=>{
+    const row=body.insertRow();
+    if(run===result) row.classList.add('player');
+    for(const value of [i+1,run.name,run.start===run.end?run.start:run.start+'–'+run.end,run.rows,formatScore(run.score)]) {
+      row.insertCell().textContent=value;
+    }
+  });
+}
+function localBoard(){
+  $('globalTab').setAttribute('aria-pressed','false');
+  $('localTab').setAttribute('aria-pressed','true');
+  const runs=challenge ? [...localScores,{...challenge,name:'CHALLENGE'}].sort(ranked) : localScores;
+  renderScores(runs);
+  $('boardStatus').textContent=localScores.length?'Top 10 runs on this device. Levels show where each run started and ended.':'No scores yet. Save a name after a run to make the list.';
+}
+$('scoreForm').onsubmit=event=>{
+  event.preventDefault();
+  const name=$('nickname').value.trim().toUpperCase();
+  if(!name) { $('scoreHint').textContent='Enter a player name.';return; }
+  if(!result || result.name) return;
+  result.name=name;
+  saved.set('nickname',name);
+  shareable=result; saved.set('lastRun',result);
+  localScores.push(result);
+  localScores.sort(ranked);
+  const rank=localScores.indexOf(result)+1;
+  localScores.splice(10);
+  saved.set('standings',localScores);
+  $('scoreForm').hidden=true;
+  $('scoreHint').textContent=rank<=10 ? 'Local rank #'+rank+' · '+name : 'Outside the local top 10';
+  showScores(true);
+};
+function showScores(local=false){
+  openPanel($('scores'));
+  shareTools();
+  if(local || location.protocol==='file:' || !navigator.onLine) localBoard(); else globalBoard();
+}
+for(const button of document.querySelectorAll('[data-scores]'))button.onclick=()=>showScores();
+$('localTab').onclick=localBoard;
+
+// Public scores are opt-in. The game reads a single GitHub thread without
+// credentials. Only the player can post a comment from their GitHub account.
+const gameURL='https://schneipp.github.io/neon-relay/';
+const scoreURL='https://api.github.com/repos/schneipp/neon-relay/issues/1/comments';
+function codeFor(run) {
+  return ['NR1',run.start,run.end,run.rows,run.score].join('-');
+}
+function parseCode(text) {
+  const match=/^NR1-([1-9]\d?)-([1-9]\d?)-(0|[1-9]\d{0,5})-([1-9]\d{0,9})$/.exec(text);
+  if (!match) return null;
+  const [,start,end,rows,score]=match.map(Number);
+  if (start>stages.length || end!==levelFor(start,rows)) return null;
+  return {start,end,rows,score};
+}
+const challenge=parseCode(launchParam('challenge')||'');
+let shareable=saved.get('lastRun',null);
+function shareTools() {
+  $('postPanel').hidden=!shareable;
+  if (!shareable) return;
+  $('code').value=codeFor(shareable);
+  $('postInfo').textContent='Copy the code and paste it into the public GitHub thread. Your GitHub username will appear on the global board.';
+  $('shareStat').textContent='Your last run · '+formatScore(shareable.score)+' pts';
+  $('copyCode').textContent='Copy score code';
+  $('copyLink').textContent='Challenge link';
+}
+function copyText(button,text,feedback) {
+  const manual=()=>{
+    $('code').value=text;
+    $('code').focus();$('code').select();
+    $('postInfo').textContent='Copy the selected text to share it.';
+  };
+  if(!navigator.clipboard?.writeText) return manual();
+  navigator.clipboard.writeText(text).then(()=>{
+    $(button).textContent='Copied';
+    $('postInfo').textContent=feedback;
+  },manual);
+}
+$('copyCode').onclick=()=>{
+  $('code').value=codeFor(shareable);
+  copyText('copyCode',$('code').value,'Now open the GitHub thread and paste your code into a new comment. Your GitHub name and score will be public.');
+};
+$('copyLink').onclick=()=>{
+  const url=gameURL+'#challenge='+codeFor(shareable);
+  copyText('copyLink',url,'Send this link to a friend to compare runs without signing in. It contains only the score, rows and levels.');
+};
+$('globalTab').onclick=globalBoard;
+let loadNumber=0;
+async function globalBoard() {
+  const ticket=++loadNumber;
+  $('globalTab').setAttribute('aria-pressed','true');
+  $('localTab').setAttribute('aria-pressed','false');
+  const current=()=>ticket===loadNumber && $('globalTab').getAttribute('aria-pressed')==='true';
+  const status=$('boardStatus');
+  renderScores([]);
+  status.textContent='Loading global high scores…';
+  const leaders=new Map();
+  try {
+    let more=true;
+    for (let page=1;more;page++) {
+      const response=await fetch(scoreURL+'?per_page=100&page='+page,{
+        credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout(8500)
+      });
+      if(!current()) return;
+      if (!response.ok) throw Error('Scores unavailable');
+      const comments=await response.json();
+      if (!current()) return;
+      for(const comment of comments) {
+        const run=parseCode(comment.body?.trim()||'');
+        if(!run || !comment.user?.login || comment.user.type!=='User') continue;
+        const id=comment.user.id;
+        if(!leaders.has(id)||ranked(run,leaders.get(id))<0) leaders.set(id,{...run,name:comment.user.login});
+      }
+      more=(response.headers.get('Link')||'').includes('rel="next"');
+    }
+    renderScores([...leaders.values()].sort(ranked));
+    status.textContent=leaders.size?'Top 10 · Best run per GitHub player. Scores are self-reported.':'No global scores yet. Save a run and post your score code to take first place.';
+  } catch {
+    if(current()) status.textContent='Cannot reach GitHub. Select Global to retry or This device for local scores.';
+  }
+}
+if(challenge){
+  $('challenge').hidden=false;
+  $('challenge').textContent='Beat '+formatScore(challenge.score)+' pts · Level '+challenge.start;
+  $('challenge').onclick=()=>{chooseLevel(challenge.start);startRound()};
 }
 
 function mainMenu() {
